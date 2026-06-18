@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoCycle - Circular Economy Platform</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #10b981;
+            --primary-dark: #059669;
+            --primary-light: #d1fae5;
+            --secondary: #3b82f6;
+            --secondary-light: #dbeafe;
+            --accent: #8b5cf6;
+            --light: #f8fafc;
+            --dark: #1e293b;
+            --gray: #64748b;
+            --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-2: linear-gradient(135deg, #10b981 0%, #3b82f6 100%);
+            --gradient-3: linear-gradient(135deg, #f43f5e 0%, #8b5cf6 100%);
+            --glass-bg: rgba(255, 255, 255, 0.25);
+            --glass-border: rgba(255, 255, 255, 0.18);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--light);
+            color: var(--dark);
+            overflow-x: hidden;
+            perspective: 1000px;
+        }
+        
+        /* 3D Background Elements */
+        .bg-3d {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+        
+        .bg-3d span {
+            position: absolute;
+            display: block;
+            width: 20px;
+            height: 20px;
+            background: var(--primary-light);
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: float 15s infinite;
+            filter: blur(5px);
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-100px) rotate(180deg); }
+        }
+        
+        /* Glass morphism effects */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+        }
+        
+        /* 3D Card Effect */
+        .card-3d {
+            transform-style: preserve-3d;
+            transition: transform 0.3s;
+            position: relative;
+        }
+        
+        .card-3d:hover {
+            transform: translateY(-10px) rotateX(5deg) rotateY(5deg);
+            box-shadow: 
+                -20px -20px 40px rgba(255, 255, 255, 0.5),
+                20px 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .card-3d::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border-radius: inherit;
+            background: linear-gradient(135deg, rgba(255,255,255,0.4), rgba(255,255,255,0));
+            pointer-events: none;
+        }
+        
+        .navbar-brand {
+            font-weight: 800;
+            font-size: 2rem;
+            background: var(--gradient-2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.3s;
+        }
+        
+        .navbar-brand:hover {
+            transform: translateZ(20px);
+        }
+        
+        .navbar-brand i {
+            background: var(--gradient-2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .nav-link {
+            position: relative;
+            font-weight: 500;
+            transition: color 0.3s;
+            transform-style: preserve-3d;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: var(--gradient-2);
+            transition: all 0.3s;
+            transform: translateX(-50%);
+        }
+        
+        .nav-link:hover::after {
+            width: 80%;
+        }
+        
+        .hero {
+            background: var(--gradient-1);
+            color: white;
+            padding: 120px 0;
+            margin-top: -56px;
+            position: relative;
+            overflow: hidden;
+            transform-style: preserve-3d;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 20px,
+                rgba(255, 255, 255, 0.1) 20px,
+                rgba(255, 255, 255, 0.1) 40px
+            );
+            animation: moveStripes 20s linear infinite;
+            transform: rotate(45deg);
+        }
+        
+        @keyframes moveStripes {
+            0% { transform: rotate(45deg) translate(0, 0); }
+            100% { transform: rotate(45deg) translate(50%, 50%); }
+        }
+        
+        .hero h1 {
+            font-size: 3.8rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.2);
+            transform: translateZ(50px);
+        }
+        
+        .hero img {
+            transform: rotateY(-15deg) rotateX(5deg) translateZ(30px);
+            box-shadow: 
+                20px 20px 40px rgba(0,0,0,0.3),
+                -10px -10px 30px rgba(255,255,255,0.3);
+            transition: transform 0.5s;
+        }
+        
+        .hero img:hover {
+            transform: rotateY(-10deg) rotateX(2deg) translateZ(50px) scale(1.02);
+        }
+        
+        .category-card {
+            border: none;
+            border-radius: 20px;
+            transition: all 0.5s;
+            margin-bottom: 20px;
+            background: white;
+            box-shadow: 0 10px 30px -10px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+            transform-style: preserve-3d;
+            transform: perspective(1000px) translateZ(0);
+        }
+        
+        .category-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(16,185,129,0.2) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.5s;
+            transform: translateZ(-10px);
+        }
+        
+        .category-card:hover {
+            transform: perspective(1000px) translateZ(50px) rotateX(5deg) rotateY(5deg);
+            box-shadow: 
+                20px 20px 40px rgba(0,0,0,0.2),
+                -20px -20px 40px rgba(255,255,255,0.5),
+                inset 0 0 30px rgba(255,255,255,0.5);
+        }
+        
+        .category-card:hover::before {
+            opacity: 1;
+            transform: translateZ(-10px) scale(1.2);
+        }
+        
+        .category-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--gradient-2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            transition: all 0.5s;
+            box-shadow: 0 10px 20px rgba(16,185,129,0.3);
+            transform: translateZ(30px);
+        }
+        
+        .category-card:hover .category-icon {
+            transform: translateZ(50px) scale(1.1) rotate(360deg);
+            box-shadow: 0 20px 40px rgba(16,185,129,0.4);
+        }
+        
+        .category-icon i {
+            font-size: 32px;
+            color: white;
+            transition: transform 0.5s;
+        }
+        
+        .feature-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 15px 35px -15px rgba(0,0,0,0.2);
+            position: relative;
+            overflow: hidden;
+            transform-style: preserve-3d;
+            transition: all 0.5s;
+        }
+        
+        .feature-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 100px;
+            height: 100px;
+            background: var(--gradient-2);
+            opacity: 0.1;
+            border-radius: 50%;
+            transform: translate(30%, 30%);
+            transition: all 0.5s;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 25px 45px -15px var(--primary);
+        }
+        
+        .feature-card:hover::after {
+            transform: translate(40%, 40%) scale(2);
+        }
+        
+        .btn-primary {
+            background: var(--gradient-2);
+            border: none;
+            padding: 14px 35px;
+            border-radius: 50px;
+            font-weight: 600;
+            position: relative;
+            overflow: hidden;
+            transform-style: preserve-3d;
+            transition: all 0.3s;
+            box-shadow: 0 10px 20px rgba(16,185,129,0.3);
+        }
+        
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 15px 30px rgba(16,185,129,0.4);
+        }
+        
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+        
+        .btn-outline-primary {
+            color: var(--primary);
+            border: 2px solid var(--primary);
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            transition: all 0.3s;
+        }
+        
+        .btn-outline-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 100%;
+            background: var(--gradient-2);
+            transition: width 0.3s;
+            z-index: -1;
+        }
+        
+        .btn-outline-primary:hover {
+            color: white;
+            border-color: transparent;
+        }
+        
+        .btn-outline-primary:hover::before {
+            width: 100%;
+        }
+        
+        .stat-card {
+            text-align: center;
+            padding: 30px;
+            border-radius: 20px;
+            background: white;
+            box-shadow: 0 15px 35px -15px rgba(0,0,0,0.2);
+            position: relative;
+            overflow: hidden;
+            transform-style: preserve-3d;
+            transition: all 0.5s;
+        }
+        
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient-2);
+            transform: translateY(-100%);
+            transition: transform 0.3s;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-10px) scale(1.02);
+        }
+        
+        .stat-card:hover::before {
+            transform: translateY(0);
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            background: var(--gradient-2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+        
+        .product-card {
+            border: none;
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.5s;
+            height: 100%;
+            box-shadow: 0 15px 35px -15px rgba(0,0,0,0.2);
+            position: relative;
+            transform-style: preserve-3d;
+            cursor: pointer;
+        }
+        
+        .product-card:hover {
+            transform: perspective(1000px) translateZ(30px) rotateX(2deg) rotateY(2deg);
+            box-shadow: 
+                25px 25px 45px rgba(0,0,0,0.2),
+                -15px -15px 30px rgba(255,255,255,0.5);
+        }
+        
+        .product-img {
+            height: 220px;
+            object-fit: cover;
+            width: 100%;
+            transition: transform 0.5s;
+        }
+        
+        .product-card:hover .product-img {
+            transform: scale(1.1);
+        }
+        
+        .price-tag {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--gradient-2);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            box-shadow: 0 5px 15px rgba(16,185,129,0.4);
+            transform: translateZ(30px);
+            z-index: 2;
+        }
+        
+        .condition-badge {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transform: translateZ(30px);
+            z-index: 2;
+        }
+        
+        .search-box {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            margin-bottom: 30px;
+            border: 1px solid rgba(255,255,255,0.5);
+            transform-style: preserve-3d;
+            transform: translateZ(20px);
+        }
+        
+        .map-container {
+            height: 400px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            transform: perspective(1000px) rotateX(2deg);
+            transition: transform 0.5s;
+        }
+        
+        .map-container:hover {
+            transform: perspective(1000px) rotateX(0deg) translateY(-10px);
+        }
+        
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 70px 0 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: var(--gradient-2);
+        }
+        
+        footer a {
+            position: relative;
+            transition: all 0.3s;
+        }
+        
+        footer a:hover {
+            color: var(--primary) !important;
+            transform: translateX(5px);
+        }
+        
+        .social-links a {
+            display: inline-flex;
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            transform-style: preserve-3d;
+        }
+        
+        .social-links a:hover {
+            background: var(--primary);
+            transform: translateY(-5px) rotate(360deg);
+        }
+        
+        /* Floating animation */
+        .float-animation {
+            animation: float-slow 6s ease-in-out infinite;
+        }
+        
+        @keyframes float-slow {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(2deg); }
+        }
+        
+        /* Loading animation */
+        .loading-spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid var(--primary-light);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Responsive improvements */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .card-3d:hover {
+                transform: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 3D Background Elements -->
+    <div class="bg-3d">
+        <span style="top: 20%; left: 10%; width: 100px; height: 100px; animation-delay: 0s;"></span>
+        <span style="top: 60%; right: 15%; width: 150px; height: 150px; animation-delay: 2s;"></span>
+        <span style="bottom: 30%; left: 20%; width: 80px; height: 80px; animation-delay: 4s;"></span>
+        <span style="top: 80%; right: 25%; width: 120px; height: 120px; animation-delay: 6s;"></span>
+        <span style="bottom: 10%; left: 40%; width: 200px; height: 200px; animation-delay: 8s;"></span>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top shadow-lg" style="backdrop-filter: blur(10px); background: rgba(255,255,255,0.95) !important;">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-recycle me-2"></i>Valera
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="test-device.html">
+                            <i class="fas fa-microchip me-1"></i>Test Device
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="browse.html">Browse Items</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="list-item.html">List Item</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#how-it-works">How It Works</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="btn btn-primary ms-lg-3" href="list-item.html">Sell Now</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h1 class="float-animation">Give Your Items a Second Life</h1>
+                    <p class="lead mb-4" style="text-shadow: 1px 1px 2px rgba(0,0,0,0.2);">Join the circular economy movement. Buy, sell, or donate pre-loved items. Reduce waste, save money, and help our planet.</p>
+                    <div class="d-flex flex-wrap gap-3">
+                        <a href="browse.html" class="btn btn-light btn-lg" style="box-shadow: 0 10px 20px rgba(0,0,0,0.2);">
+                            <i class="fas fa-shopping-bag me-2"></i>Shop Now
+                        </a>
+                        <a href="list-item.html" class="btn btn-outline-light btn-lg">
+                            <i class="fas fa-plus-circle me-2"></i>List Item
+                        </a>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <img src="https://static.vecteezy.com/system/resources/thumbnails/050/633/248/small/electronics-technician-electronic-engineering-electronic-repair-electronics-measuring-and-testing-repair-and-maintenance-concepts-free-photo.jpg"
+                         alt="Circular Economy" class="img-fluid rounded-4 shadow-lg">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <div class="stat-number" id="items-listed">1,250+</div>
+                        <p class="fw-semibold">Items Listed</p>
+                        <div class="small text-muted">+15% this month</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <div class="stat-number" id="users-joined">5,8+</div>
+                        <p class="fw-semibold">Community Members</p>
+                        <div class="small text-muted">Growing daily</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <div class="stat-number" id="waste-saved">28.5T</div>
+                        <p class="fw-semibold">Waste Saved</p>
+                        <div class="small text-muted">Equivalent to 28 trees</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <div class="stat-number" id="carbon-saved">42.3T</div>
+                        <p class="fw-semibold">Time Saved</p>
+                        <div class="small text-muted">Work more efficiently with our streamlined process</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold display-6">Shop by Category</h2>
+                <p class="text-muted fs-5">Find amazing deals across various categories</p>
+            </div>
+            <div class="row g-4" id="categories-container">
+                <!-- Categories will be loaded dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works" class="py-5 bg-light">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold display-6">How Valera Works</h2>
+                <p class="text-muted fs-5">Simple steps to join the circular economy</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-3">
+                    <div class="feature-card text-center">
+                        <div class="mb-4">
+                            <div class="category-icon">
+                                <i class="fas fa-camera"></i>
+                            </div>
+                        </div>
+                        <h5 class="fw-bold">1. Test Your Item</h5>
+                        <p class="text-muted">Test your device's health, get instant diagnostics, and know its true value before selling.</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="feature-card text-center">
+                        <div class="mb-4">
+                            <div class="category-icon">
+                                <i class="fas fa-robot"></i>
+                            </div>
+                        </div>
+                        <h5 class="fw-bold">2.List Your Item </h5>
+                        <p class="text-muted">Take photos, add details, and our AI will suggest the perfect price.</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="feature-card text-center">
+                        <div class="mb-4">
+                            <div class="category-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                        </div>
+                        <h5 class="fw-bold">3.AI Pricing </h5>
+                        <p class="text-muted">Our smart algorithm suggests fair prices based on product condition..</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="feature-card text-center">
+                        <div class="mb-4">
+                            <div class="category-icon">
+                                <i class="fas fa-handshake"></i>
+                            </div>
+                        </div>
+                        <h5 class="fw-bold">4. Connect & Sell</h5>
+                        <p class="text-muted">Meet locally or ship securely. Complete the circular economy loop.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Items -->
+    <section class="py-5">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center mb-5">
+                <div>
+                    <h2 class="fw-bold display-6">Recently Listed Items</h2>
+                    <p class="text-muted fs-5">Discover great finds from your community</p>
+                </div>
+                <a href="browse.html" class="btn btn-outline-primary btn-lg">View All <i class="fas fa-arrow-right ms-2"></i></a>
+            </div>
+            <div class="row g-4" id="featured-items">
+                <!-- Featured items will be loaded dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h4 class="mb-4 display-6 fw-bold">
+                        <i class="fas fa-recycle me-2"></i>Valera
+                    </h4>
+                    <p class="text-white-50">Building a sustainable future through circular economy. Join us in reducing waste and creating value from pre-loved items.</p>
+                    <div class="social-links mt-4">
+                        <a href="#" class="text-white me-3"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-white"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5 class="mb-4 fw-bold">Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="index.html" class="text-white-50 text-decoration-none">Home</a></li>
+                        <li class="mb-2"><a href="browse.html" class="text-white-50 text-decoration-none">Browse</a></li>
+                        <li class="mb-2"><a href="list-item.html" class="text-white-50 text-decoration-none">Sell</a></li>
+                        <li class="mb-2"><a href="#" class="text-white-50 text-decoration-none">About</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5 class="mb-4 fw-bold">Categories</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#" class="text-white-50 text-decoration-none">Electronics</a></li>
+                        <li class="mb-2"><a href="#" class="text-white-50 text-decoration-none">Clothing</a></li>
+                        <li class="mb-2"><a href="#" class="text-white-50 text-decoration-none">Furniture</a></li>
+                        <li class="mb-2"><a href="#" class="text-white-50 text-decoration-none">Books</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 mb-4">
+                    <h5 class="mb-4 fw-bold">Contact</h5>
+                    <p class="text-white-50 mb-2">
+                        <i class="fas fa-envelope me-2"></i>support@ecocycle.com
+                    </p>
+                    <p class="text-white-50 mb-2">
+                        <i class="fas fa-phone me-2"></i>+91 98765 43210
+                    </p>
+                    <p class="text-white-50">
+                        <i class="fas fa-map-marker-alt me-2"></i>Mumbai, India
+                    </p>
+                </div>
+            </div>
+            <hr class="mt-5 mb-4" style="border-color: #475569;">
+            <div class="text-center">
+                <p class="text-white-50 mb-0">© 2024 EcoCycle. All rights reserved. Made with <i class="fas fa-heart text-danger"></i> for a sustainable future.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Load categories
+        const categories = [
+            {name: 'Clothing', icon: 'tshirt', count: '320 items', color: '#10b981'},
+            {name: 'Electronics', icon: 'laptop', count: '180 items', color: '#3b82f6'},
+            {name: 'Furniture', icon: 'couch', count: '95 items', color: '#8b5cf6'},
+            {name: 'Books', icon: 'book', count: '210 items', color: '#f43f5e'},
+            {name: 'Sports', icon: 'futbol', count: '75 items', color: '#f59e0b'},
+            {name: 'Home Decor', icon: 'home', count: '120 items', color: '#10b981'},
+            {name: 'Automotive', icon: 'car', count: '45 items', color: '#3b82f6'},
+            {name: 'Pet Supplies', icon: 'paw', count: '65 items', color: '#8b5cf6'}
+        ];
+        
+        const categoriesContainer = document.getElementById('categories-container');
+        categories.forEach(category => {
+            categoriesContainer.innerHTML += `
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <a href="browse.html?category=${category.name}" class="text-decoration-none">
+                        <div class="category-card text-center p-4">
+                            <div class="category-icon" style="background: linear-gradient(135deg, ${category.color}, ${category.color}dd);">
+                                <i class="fas fa-${category.icon}"></i>
+                            </div>
+                            <h5 class="fw-bold">${category.name}</h5>
+                            <p class="text-muted mb-0">${category.count}</p>
+                        </div>
+                    </a>
+                </div>
+            `;
+        });
+        
+        // Load featured items
+        async function loadFeaturedItems() {
+            try {
+                const response = await fetch('http://localhost:5000/api/products?limit=4');
+                const items = await response.json();
+                
+                const featuredContainer = document.getElementById('featured-items');
+                featuredContainer.innerHTML = '';
+                
+                items.slice(0, 4).forEach(item => {
+                    const imageUrl = item.images && item.images.length > 0 
+                        ? `http://localhost:5000/uploads/${item.images[0]}`
+                        : 'https://images.unsplash.com/photo-1563013544-824ae1b704d3?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80';
+                    
+                    featuredContainer.innerHTML += `
+                        <div class="col-lg-3 col-md-6">
+                            <div class="product-card">
+                                <div class="position-relative overflow-hidden">
+                                    <img src="${imageUrl}" class="product-img" alt="${item.title}">
+                                    <span class="price-tag">₹${item.current_price}</span>
+                                    <span class="condition-badge ${item.condition}-badge">${item.condition}</span>
+                                </div>
+                                <div class="p-4">
+                                    <h6 class="fw-bold mb-2">${item.title}</h6>
+                                    <p class="text-muted small mb-3">${item.category} • ${item.brand || 'No brand'}</p>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span class="distance-badge">
+                                            <i class="fas fa-map-marker-alt me-1"></i>${item.location}
+                                        </span>
+                                        <a href="product-details.html?id=${item.id}" class="btn btn-sm btn-primary rounded-pill px-4">View</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+            } catch (error) {
+                console.error('Error loading featured items:', error);
+                // Fallback items if API fails
+                const featuredContainer = document.getElementById('featured-items');
+                featuredContainer.innerHTML = `
+                    <div class="col-12 text-center">
+                        <div class="loading-spinner mx-auto"></div>
+                        <p class="mt-3">Loading amazing items...</p>
+                    </div>
+                `;
+            }
+        }
+        
+        // Load featured items on page load
+        document.addEventListener('DOMContentLoaded', loadFeaturedItems);
+        
+        // Add smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        
+        // Add parallax effect to hero section
+        window.addEventListener('scroll', () => {
+            const hero = document.querySelector('.hero');
+            const scrolled = window.pageYOffset;
+            if (hero) {
+                hero.style.transform = `translateY(${scrolled * 0.5}px)`;
+            }
+        });
+    </script>
+</body>
+</html>

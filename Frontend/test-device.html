@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Device - EcoCycle Diagnostic Tool</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #10b981;
+            --primary-dark: #059669;
+            --secondary: #3b82f6;
+            --light: #f8fafc;
+            --dark: #1e293b;
+            --gray: #64748b;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--light);
+            color: var(--dark);
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.8rem;
+            color: var(--primary) !important;
+        }
+        
+        .test-header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 60px 0;
+            margin-bottom: 40px;
+        }
+        
+        .device-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+        
+        .test-option {
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .test-option:hover {
+            border-color: var(--primary);
+            background-color: #f0fdf4;
+        }
+        
+        .test-option.selected {
+            border-color: var(--primary);
+            background-color: #f0fdf4;
+        }
+        
+        .start-test-btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .start-test-btn:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(16, 185, 129, 0.3);
+        }
+        
+        .result-card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 20px;
+            max-height: 500px;
+            overflow-y: auto;
+            font-family: monospace;
+            font-size: 14px;
+            border: 2px solid #e2e8f0;
+        }
+        
+        .progress-bar-custom {
+            height: 10px;
+            background-color: #e2e8f0;
+            border-radius: 5px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background-color: var(--primary);
+            width: 0%;
+            transition: width 0.3s;
+        }
+        
+        .connection-status {
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: none;
+        }
+        
+        .connection-status.connected {
+            background-color: #d1fae5;
+            color: #065f46;
+            border: 1px solid #10b981;
+        }
+        
+        .connection-status.disconnected {
+            background-color: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #ef4444;
+        }
+        
+        .badge-soon {
+            background-color: #f59e0b;
+            color: white;
+            font-size: 0.7rem;
+            padding: 3px 8px;
+            border-radius: 20px;
+            margin-left: 10px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-recycle me-2"></i>EcoCycle
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="browse.html">Browse Items</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="list-item.html">List Item</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="test-device.html">
+                            <i class="fas fa-microchip me-1"></i>Test Device
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html#how-it-works">How It Works</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="btn btn-primary ms-lg-3" href="list-item.html">Sell Now</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <section class="test-header">
+        <div class="container text-center">
+            <h1 class="display-4 fw-bold mb-3">
+                <i class="fas fa-microchip me-3"></i>Device Diagnostic Tool
+            </h1>
+            <p class="lead">Test any electronic device before buying or selling on EcoCycle</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container mb-5">
+        <div class="row">
+            <!-- Left Column - Test Selection -->
+            <div class="col-lg-4">
+                <div class="device-card">
+                    <h4 class="fw-bold mb-4">
+                        <i class="fas fa-cog me-2"></i>Test Configuration
+                    </h4>
+                    
+                    <!-- Diagnostic Status -->
+                    <div id="diagnosticStatus" class="alert alert-info mb-4" style="display: none;">
+                        <i class="fas fa-info-circle me-2"></i>
+                        <span id="statusMessage">Checking diagnostic tools...</span>
+                    </div>
+                    
+                    <!-- Device Type Selection -->
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Device Type</label>
+                        <div class="d-flex gap-3">
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="deviceType" id="laptopRadio" value="laptop" checked>
+                                <label class="form-check-label" for="laptopRadio">
+                                    <i class="fas fa-laptop me-1"></i>Laptop/PC
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="deviceType" id="phoneRadio" value="phone">
+                                <label class="form-check-label" for="phoneRadio">
+                                    <i class="fas fa-mobile-alt me-1"></i>Phone
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Phone Type (only shown for phone) -->
+                    <div class="mb-4" id="phoneTypeContainer" style="display: none;">
+                        <label class="form-label fw-bold">Phone Type</label>
+                        <select class="form-select" id="phoneType">
+                            <option value="android">Android</option>
+                            <option value="iphone">iPhone</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Test Selection -->
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Select Tests to Run</label>
+                        
+                        <!-- Laptop Tests -->
+                        <div id="laptopTests">
+                            <div class="test-option" data-test="processor">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" value="processor" id="testProcessor" checked>
+                                    <label class="form-check-label" for="testProcessor">
+                                        <i class="fas fa-microchip me-2"></i>Processor Test
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="test-option" data-test="ram">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" value="ram" id="testRam" checked>
+                                    <label class="form-check-label" for="testRam">
+                                        <i class="fas fa-memory me-2"></i>RAM Test
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="test-option" data-test="storage">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" value="storage" id="testStorage" checked>
+                                    <label class="form-check-label" for="testStorage">
+                                        <i class="fas fa-hdd me-2"></i>Storage Test
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="test-option" data-test="battery">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" value="battery" id="testBattery" checked>
+                                    <label class="form-check-label" for="testBattery">
+                                        <i class="fas fa-battery-full me-2"></i>Battery Health
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="test-option" data-test="display">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" value="display" id="testDisplay" checked>
+                                    <label class="form-check-label" for="testDisplay">
+                                        <i class="fas fa-tv me-2"></i>Display Test
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="test-option" data-test="keyboard">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" value="keyboard" id="testKeyboard">
+                                    <label class="form-check-label" for="testKeyboard">
+                                        <i class="fas fa-keyboard me-2"></i>Keyboard Test
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="test-option" data-test="trackpad">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" value="trackpad" id="testTrackpad">
+                                    <label class="form-check-label" for="testTrackpad">
+                                        <i class="fas fa-mouse me-2"></i>Trackpad Test
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="test-option" data-test="usb">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" value="usb" id="testUsb">
+                                    <label class="form-check-label" for="testUsb">
+                                        <i class="fas fa-plug me-2"></i>USB Ports Test
+                                    </label>
+                                </div>
+                            </div>
+                            <!-- Add this after the System Information test or wherever you want -->
+<div class="test-option" data-test="speaker">
+    <div class="form-check">
+        <input class="form-check-input" type="checkbox" value="speaker" id="testSpeaker">
+        <label class="form-check-label" for="testSpeaker">
+            <i class="fas fa-video me-2"></i>Speaker & Webcam Test
+        </label>
+    </div>
+</div>
+                            <div class="test-option" data-test="system">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" value="system" id="testSystem">
+                                    <label class="form-check-label" for="testSystem">
+                                        <i class="fas fa-info-circle me-2"></i>System Information
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        
+                        <!-- Phone Tests -->
+                        <div id="phoneTests" style="display: none;">
+                            <div class="test-option" data-test="processor">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" value="processor" id="phoneTestProcessor" checked>
+                                    <label class="form-check-label" for="phoneTestProcessor">
+                                        <i class="fas fa-microchip me-2"></i>Processor Info
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="test-option" data-test="ram">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" value="ram" id="phoneTestRam" checked>
+                                    <label class="form-check-label" for="phoneTestRam">
+                                        <i class="fas fa-memory me-2"></i>RAM Test
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="test-option" data-test="storage">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" value="storage" id="phoneTestStorage" checked>
+                                    <label class="form-check-label" for="phoneTestStorage">
+                                        <i class="fas fa-hdd me-2"></i>Storage Test
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="test-option" data-test="battery">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" value="battery" id="phoneTestBattery" checked>
+                                    <label class="form-check-label" for="phoneTestBattery">
+                                        <i class="fas fa-battery-full me-2"></i>Battery Health
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="test-option" data-test="display">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" value="display" id="phoneTestDisplay" checked>
+                                    <label class="form-check-label" for="phoneTestDisplay">
+                                        <i class="fas fa-tv me-2"></i>Display Test
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="test-option" data-test="camera">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" value="camera" id="phoneTestCamera">
+                                    <label class="form-check-label" for="phoneTestCamera">
+                                        <i class="fas fa-camera me-2"></i>Camera Test
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="test-option" data-test="audio">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" value="audio" id="phoneTestAudio">
+                                    <label class="form-check-label" for="phoneTestAudio">
+                                        <i class="fas fa-headphones me-2"></i>Audio Test
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="test-option" data-test="network">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" value="network" id="phoneTestNetwork">
+                                    <label class="form-check-label" for="phoneTestNetwork">
+                                        <i class="fas fa-wifi me-2"></i>Network & SIM
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="test-option" data-test="frp">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" value="frp" id="phoneTestFrp">
+                                    <label class="form-check-label" for="phoneTestFrp">
+                                        <i class="fas fa-lock me-2"></i>FRP/iCloud Lock Check
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Connection Status -->
+                    <div class="connection-status" id="connectionStatus">
+                        <i class="fas fa-info-circle me-2"></i>
+                        <span id="connectionMessage"></span>
+                    </div>
+                    
+                    <!-- Start Test Button -->
+                    <button class="start-test-btn w-100" onclick="startDiagnosis()">
+                        <i class="fas fa-play me-2"></i>Start Diagnosis
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Right Column - Results -->
+            <div class="col-lg-8">
+                <div class="device-card">
+                    <h4 class="fw-bold mb-4">
+                        <i class="fas fa-chart-line me-2"></i>Test Results
+                    </h4>
+                    
+                    <!-- Progress Bar -->
+                    <div class="progress-bar-custom">
+                        <div class="progress-fill" id="progressBar"></div>
+                    </div>
+                    
+                    <!-- Results Display -->
+                    <div class="result-card" id="results">
+                        <p class="text-muted text-center py-5">
+                            <i class="fas fa-arrow-up fa-3x mb-3"></i><br>
+                            Select tests and click "Start Diagnosis" to begin
+                        </p>
+                    </div>
+                    
+                    <!-- Action Buttons -->
+                    <div class="d-flex justify-content-end gap-2 mt-3">
+                        <button class="btn btn-outline-secondary" onclick="clearResults()">
+                            <i class="fas fa-trash me-2"></i>Clear
+                        </button>
+                        <button class="btn btn-outline-primary" onclick="saveReport()">
+                            <i class="fas fa-download me-2"></i>Save Report
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4 mt-5">
+        <div class="container text-center">
+            <p class="mb-0">© 2024 EcoCycle. All rights reserved. | Device Diagnostic Tool v1.0</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Check diagnostic status on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            checkDiagnosticStatus();
+        });
+        
+        // Check if diagnostic tools are available
+        async function checkDiagnosticStatus() {
+            try {
+                const response = await fetch('/api/diagnostic/status');
+                const data = await response.json();
+                
+                const statusDiv = document.getElementById('diagnosticStatus');
+                const statusMsg = document.getElementById('statusMessage');
+                
+                if (data.available) {
+                    statusDiv.className = 'alert alert-success mb-4';
+                    statusMsg.innerHTML = '✅ Diagnostic tools are ready!';
+                } else {
+                    statusDiv.className = 'alert alert-warning mb-4';
+                    statusMsg.innerHTML = '⚠️ Diagnostic tools not available. Some features may be limited.';
+                }
+                statusDiv.style.display = 'block';
+            } catch (error) {
+                console.error('Error checking diagnostic status:', error);
+            }
+        }
+        
+        // Toggle between laptop and phone tests
+        document.querySelectorAll('input[name="deviceType"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                if (this.value === 'phone') {
+                    document.getElementById('laptopTests').style.display = 'none';
+                    document.getElementById('phoneTests').style.display = 'block';
+                    document.getElementById('phoneTypeContainer').style.display = 'block';
+                } else {
+                    document.getElementById('laptopTests').style.display = 'block';
+                    document.getElementById('phoneTests').style.display = 'none';
+                    document.getElementById('phoneTypeContainer').style.display = 'none';
+                }
+            });
+        });
+        
+        // Test option selection styling
+        document.querySelectorAll('.test-option').forEach(option => {
+            option.addEventListener('click', function(e) {
+                if (e.target.type !== 'checkbox') {
+                    const checkbox = this.querySelector('input[type="checkbox"]');
+                    checkbox.checked = !checkbox.checked;
+                }
+                this.classList.toggle('selected');
+            });
+        });
+        
+        // Check ADB connection for phones
+        async function checkConnection() {
+            const deviceType = document.querySelector('input[name="deviceType"]:checked').value;
+            const statusDiv = document.getElementById('connectionStatus');
+            const messageSpan = document.getElementById('connectionMessage');
+            
+            if (deviceType === 'phone') {
+                try {
+                    const response = await fetch('/api/diagnostic/check-connection', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ 
+                            phoneType: document.getElementById('phoneType').value 
+                        })
+                    });
+                    
+                    const data = await response.json();
+                    
+                    if (data.connected) {
+                        statusDiv.style.display = 'block';
+                        statusDiv.className = 'connection-status connected';
+                        messageSpan.textContent = `✅ Connected to ${data.deviceModel}`;
+                    } else {
+                        statusDiv.style.display = 'block';
+                        statusDiv.className = 'connection-status disconnected';
+                        messageSpan.textContent = '❌ Phone not connected. Enable USB debugging.';
+                    }
+                } catch (error) {
+                    console.error('Connection check failed:', error);
+                    statusDiv.style.display = 'block';
+                    statusDiv.className = 'connection-status disconnected';
+                    messageSpan.textContent = '❌ Error checking connection';
+                }
+            } else {
+                statusDiv.style.display = 'none';
+            }
+        }
+        
+        // Check connection when phone type changes
+        document.getElementById('phoneType').addEventListener('change', checkConnection);
+        document.querySelectorAll('input[name="deviceType"]').forEach(radio => {
+            radio.addEventListener('change', checkConnection);
+        });
+        
+        // Start diagnosis
+        async function startDiagnosis() {
+            const deviceType = document.querySelector('input[name="deviceType"]:checked').value;
+            const resultsDiv = document.getElementById('results');
+            const progressBar = document.getElementById('progressBar');
+            
+            // Get selected tests
+            const selectedTests = [];
+            const testContainer = deviceType === 'laptop' ? 'laptopTests' : 'phoneTests';
+            document.querySelectorAll(`#${testContainer} input:checked`).forEach(checkbox => {
+                selectedTests.push(checkbox.value);
+            });
+            
+            if (selectedTests.length === 0) {
+                alert('Please select at least one test to run');
+                return;
+            }
+            
+            // Clear previous results
+            resultsDiv.innerHTML = '<p class="text-center"><i class="fas fa-spinner fa-spin"></i> Running tests...</p>';
+            progressBar.style.width = '0%';
+            
+            try {
+                const response = await fetch('/api/diagnostic/run', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        deviceType: deviceType,
+                        phoneType: document.getElementById('phoneType').value,
+                        tests: selectedTests
+                    })
+                });
+                
+                const reader = response.body.getReader();
+                const decoder = new TextDecoder();
+                
+                let result = '';
+                let testCount = 0;
+                
+                while (true) {
+                    const { done, value } = await reader.read();
+                    if (done) break;
+                    
+                    result += decoder.decode(value);
+                    resultsDiv.innerHTML = `<pre style="white-space: pre-wrap;">${result}</pre>`;
+                    resultsDiv.scrollTop = resultsDiv.scrollHeight;
+                    
+                    // Update progress based on test completion
+                    testCount = (result.match(/✅/g) || []).length;
+                    const totalTests = selectedTests.length;
+                    const progress = (testCount / totalTests) * 100;
+                    progressBar.style.width = progress + '%';
+                }
+                
+            } catch (error) {
+                resultsDiv.innerHTML = `<p class="text-danger">Error: ${error.message}</p>`;
+            }
+        }
+        
+        // Clear results
+        function clearResults() {
+            document.getElementById('results').innerHTML = `
+                <p class="text-muted text-center py-5">
+                    <i class="fas fa-arrow-up fa-3x mb-3"></i><br>
+                    Select tests and click "Start Diagnosis" to begin
+                </p>
+            `;
+            document.getElementById('progressBar').style.width = '0%';
+        }
+        
+        // Save report
+        function saveReport() {
+            const results = document.getElementById('results').innerText;
+            const blob = new Blob([results], { type: 'text/plain' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `diagnostic-report-${new Date().toISOString().slice(0,10)}.txt`;
+            a.click();
+            window.URL.revokeObjectURL(url);
+        }
+    </script>
+</body>
+</html>
