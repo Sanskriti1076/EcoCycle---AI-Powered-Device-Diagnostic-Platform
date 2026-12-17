@@ -65,6 +65,8 @@ HTML, CSS, Bootstrap	User interface and responsive styling
 JavaScript	Interactive display and touch tests
 psutil	System resource and performance monitoring
 ADB	Android device diagnostics
+
+
 🏗️ Project Architecture
 EcoCycle combines a web-based interface with Python-powered diagnostic functionality.
 EcoCycle/
@@ -77,6 +79,8 @@ EcoCycle/
 ├── .gitignore
 └── README.md
 Note: Adjust the directory structure above to match the actual files in your repository.
+
+
 🚀 Getting Started
 Prerequisites
 Install the following before running the application:
@@ -112,18 +116,24 @@ python app.py
 Or, if your application entry point is main.py:
 python main.py
 Open the local URL displayed in the terminal, commonly http://127.0.0.1:5000, if your application uses Flask's default development server.
+
+
 🔍 How It Works
 1. Select a device: Choose the laptop or smartphone diagnostic functionality.
 2. Collect information: Retrieve the system metrics and device information supported by the platform.
 3. Run diagnostic tests: Use display tests, touchscreen interactions, and system-monitoring utilities.
 4. Review results: Examine the collected information to help identify possible device issues.
 5. Take informed action: Use the diagnostic insights to guide further troubleshooting, maintenance, or repair.
+
+
 🎯 Project Objectives
 - Simplify basic device health assessment.
 - Make common diagnostic tests accessible through a web interface.
 - Combine system monitoring with interactive hardware checks.
 - Encourage device maintenance and responsible electronic consumption.
 - Demonstrate practical integration of Python, web development, and device-level utilities.
+
+  
 🔐 Limitations & Notes
 - Diagnostic accuracy depends on the available hardware interfaces and system permissions.
 - Some battery and hardware metrics may not be available on every operating system.
@@ -136,6 +146,8 @@ Open the local URL displayed in the terminal, commonly http://127.0.0.1:5000, if
 - Historical device-health tracking.
 - Expanded hardware testing and troubleshooting recommendations.
 - Improved cross-platform compatibility.
+
+  
 👩‍💻 Author
 Sanskriti Singh
 - GitHub: @Sanskriti1076
